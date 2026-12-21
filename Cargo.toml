@@ -1,0 +1,59 @@
+[workspace]
+resolver = "2"
+members = [
+    ".",
+    "crates/rustclad-cli",
+    "crates/rustclad-core",
+    "crates/rustclad-ui",
+    "crates/rustclad-engine",
+    "crates/rustclad-server",
+    "crates/rustclad-sql",
+    "crates/rustclad-storage",
+    "crates/rustclad-value",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+repository = "https://github.com/washedbucket/Rustclad"
+
+[workspace.dependencies]
+serde_json = { package = "marshl-json", path = "../Libs/crates/marshl-json" }
+rustclad = { path = "." }
+extras-mcp = { path = "../Libs/crates/extras-mcp" }
+nrl = { path = "../Nrl" }
+
+[profile.release]
+# No debug info, debug assertions or overflow checks: the release defaults.
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[package]
+name = "rustclad"
+description = "Rustclad: an embedded SQL database in one file (B+trees, rollback journal) that speaks SQLite, MariaDB and PostgreSQL dialects and the PostgreSQL wire protocol, with no outside crates"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[[bin]]
+name = "rustclad"
+path = "src/main.rs"
+
+[dependencies]
+rustclad-value = { path = "crates/rustclad-value" }
+rustclad-engine = { path = "crates/rustclad-engine" }
+rustclad-server = { path = "crates/rustclad-server" }
+
+[profile.release.package.rustclad-ui]
+opt-level = "s"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

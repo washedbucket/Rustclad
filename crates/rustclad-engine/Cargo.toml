@@ -1,0 +1,13 @@
+[package]
+name = "rustclad-engine"
+description = "The db and eval and query part of db, split out so it builds on its own"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+rustclad-sql = { path = "../rustclad-sql" }
+rustclad-storage = { path = "../rustclad-storage" }
+rustclad-value = { path = "../rustclad-value" }

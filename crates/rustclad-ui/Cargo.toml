@@ -1,0 +1,16 @@
+[package]
+name = "rustclad-ui"
+description = "The Rustclad interface drawn with Nrl: desktop window and WebAssembly"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+rustclad-core = { path = "../rustclad-core" }
+nrl.workspace = true
+rustclad.workspace = true

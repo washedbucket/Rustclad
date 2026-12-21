@@ -1,0 +1,11 @@
+[package]
+name = "rustclad-sql"
+description = "The lex and parse part of db, split out so it builds on its own"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+rustclad-value = { path = "../rustclad-value" }

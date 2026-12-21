@@ -1,0 +1,16 @@
+[package]
+name = "rustclad-cli"
+description = "The rustclad command: projects, queries, the REST API and the MCP server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[[bin]]
+name = "rustclad-cli"
+path = "src/main.rs"
+
+[dependencies]
+rustclad-core = { path = "../rustclad-core" }
+serde_json.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "rustclad-core"
+description = "Rustclad core: projects, table browsing, the REST API and the MCP server over a Rustclad database"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+rustclad.workspace = true
+serde_json.workspace = true
+extras-mcp.workspace = true
